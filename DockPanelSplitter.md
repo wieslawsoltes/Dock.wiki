@@ -15,7 +15,7 @@
 ```XAML
 <Styles xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        xmlns:local="clr-namespace.Avalonia.Controls;assembly=Dock.Avalonia">
+        xmlns:local="clr-namespace:Avalonia.Controls;assembly=Dock.Avalonia">
   <Style Selector="local|DockPanelSplitter">
     <Setter Property="Template">
       <ControlTemplate>
@@ -33,7 +33,7 @@
 ```XAML
 <Styles xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        xmlns:local="clr-namespace.Avalonia.Controls;assembly=Dock.Avalonia">
+        xmlns:local="clr-namespace:Avalonia.Controls;assembly=Dock.Avalonia">
   <Style Selector="local|DockPanelSplitter:vertical">
     <Setter Property="Width" Value="6"/>
     <Setter Property="Background" Value="{DynamicResource ThemeControlLightBrush}"/>
