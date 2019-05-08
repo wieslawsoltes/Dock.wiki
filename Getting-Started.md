@@ -15,6 +15,34 @@ Create new [Avalonia MVVM Application](http://avaloniaui.net/docs/quickstart/cre
 
 To use nightly builds add `https://www.myget.org/F/dock-nightly/api/v2` to your package sources.
 
+### Final AvaloniaDockApplication.csproj
+
+```XML
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFrameworks>netcoreapp2.1;net461</TargetFrameworks>
+  </PropertyGroup>
+  <ItemGroup>
+    <Folder Include="Models\" />
+    <Compile Update="**\*.xaml.cs">
+      <DependentUpon>%(Filename)</DependentUpon>
+    </Compile>
+    <AvaloniaResource Include="**\*.xaml">
+      <SubType>Designer</SubType>
+    </AvaloniaResource>
+    <AvaloniaResource Include="Assets\*" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Avalonia" Version="0.8.0" />
+    <PackageReference Include="Avalonia.Desktop" Version="0.8.0" />
+    <PackageReference Include="Avalonia.ReactiveUI" Version="0.8.0" />
+    <PackageReference Include="Dock.Avalonia" Version="0.8.0" />
+    <PackageReference Include="Dock.Model.ReactiveUI" Version="0.8.0" />
+  </ItemGroup>
+</Project>
+```
+
 # App.xaml
 
 Add to your `App.xaml` the following styles and resources.
