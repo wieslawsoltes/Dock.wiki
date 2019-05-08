@@ -2,6 +2,8 @@
 
 Create new [Avalonia MVVM Application](http://avaloniaui.net/docs/quickstart/create-new-project). For purpose of tutorial we will name the application `AvaloniaDockApplication`.
 
+The complete sample `Avalonia MVVM Application` with docking support can be found [here](https://github.com/wieslawsoltes/AvaloniaDockApplication).
+
 # Install Dock
 
 ### NuGet
