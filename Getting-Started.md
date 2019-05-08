@@ -1,12 +1,12 @@
 # Avalonia Application
 
-Create new [Avalonia MVVM Application](http://avaloniaui.net/docs/quickstart/create-new-project).
+Create new [Avalonia MVVM Application](http://avaloniaui.net/docs/quickstart/create-new-project). For purpose of tutorial we will name the application `AvaloniaDockApplication`.
 
 # Install Dock
 
 ### NuGet
 
-`Dock` is delivered as a `NuGet` package.
+`Dock` is delivered as a `NuGet` packages.
 
 * `Install-Package Dock.Model.ReactiveUI`
 * `Install-Package Dock.Avalonia`
@@ -43,3 +43,43 @@ Add to your `App.xaml` the following styles and resources.
 </Application.Resources>
 ```
 
+# MainWindow.xaml
+
+### Namespaces
+
+Add `xmlns:idc="clr-namespace:Dock.Avalonia.Controls;assembly=Dock.Avalonia"` namespace to main window.
+
+### Control
+
+Replace defaults:
+
+```XAML
+<TextBlock Text="{Binding Greeting}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+```
+with the dock control:
+```XAML
+<idc:DockControl DataContext="{Binding Layout}"/>
+```
+
+### MainWindow.xaml
+
+```XAML
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="clr-namespace:AvaloniaDockApplication.ViewModels;assembly=AvaloniaDockApplication"
+        xmlns:idc="clr-namespace:Dock.Avalonia.Controls;assembly=Dock.Avalonia"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+        x:Class="AvaloniaDockApplication.Views.MainWindow"
+        Icon="/Assets/avalonia-logo.ico"
+        Title="AvaloniaDockApplication">
+
+    <Design.DataContext>
+        <vm:MainWindowViewModel/>
+    </Design.DataContext>
+
+    <idc:DockControl DataContext="{Binding Layout}"/>
+
+</Window>
+```
