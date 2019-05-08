@@ -180,6 +180,22 @@ namespace AvaloniaDockApplication.ViewModels
 }
 ```
 
+# Models
+
+TODO
+
+# ViewModels
+
+TODO
+
+# MainDockFactory.cs
+
+TODO
+
+# Views
+
+TODO
+
 # ViewLocator.cs
 
 Add support for `IView` in `ViewLocator`.
@@ -219,3 +235,7 @@ namespace AvaloniaDockApplication
     }
 }
 ```
+
+# Program.cs
+
+TODO
