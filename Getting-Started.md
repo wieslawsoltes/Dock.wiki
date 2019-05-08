@@ -732,7 +732,7 @@ Create views.
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              mc:Ignorable="d" d:DesignWidth="300" d:DesignHeight="400">
-    <Grid Focusable="True" Background="Gray">
+    <Grid Focusable="True">
         <ContentControl Content="{Binding CurrentView}"/>
     </Grid>
 </UserControl>
