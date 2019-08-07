@@ -95,7 +95,7 @@ Replace defaults:
 ```
 with the dock control:
 ```XAML
-<idc:DockControl DataContext="{Binding Layout}"/>
+<idc:DockControl Layout="{Binding Layout}"/>
 ```
 
 ### MainWindow.xaml
