@@ -40,6 +40,7 @@ To use nightly builds add `https://www.myget.org/F/dock-nightly/api/v2` to your 
     <PackageReference Include="Avalonia.Desktop" Version="0.8.0" />
     <PackageReference Include="Avalonia.ReactiveUI" Version="0.8.0" />
     <PackageReference Include="Dock.Avalonia" Version="0.8.0" />
+    <PackageReference Include="Dock.Avalonia.Themes.Default" Version="0.8.0" />
     <PackageReference Include="Dock.Model.ReactiveUI" Version="0.8.0" />
     <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.0-preview.1" />
   </ItemGroup>
@@ -56,7 +57,7 @@ Add to your `App.xaml` the following styles.
 <Application.Styles>
     <StyleInclude Source="avares://Avalonia.Themes.Default/DefaultTheme.xaml"/>
     <StyleInclude Source="avares://Avalonia.Themes.Default/Accents/BaseLight.xaml"/>
-    <StyleInclude Source="avares://Dock.Avalonia/Themes/Default/DefaultTheme.xaml"/>
+    <StyleInclude Source="avares://Dock.Avalonia.Themes.Default/DefaultTheme.xaml"/>
 </Application.Styles>
 ```
 
@@ -74,7 +75,7 @@ Add to your `App.xaml` the following styles.
     <Application.Styles>
         <StyleInclude Source="avares://Avalonia.Themes.Default/DefaultTheme.xaml"/>
         <StyleInclude Source="avares://Avalonia.Themes.Default/Accents/BaseLight.xaml"/>
-        <StyleInclude Source="avares://Dock.Avalonia/Themes/Default/DefaultTheme.xaml"/>
+        <StyleInclude Source="avares://Dock.Avalonia.Themes.Default/DefaultTheme.xaml"/>
     </Application.Styles>
 
 </Application>
