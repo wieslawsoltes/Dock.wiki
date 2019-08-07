@@ -12,6 +12,7 @@ The complete sample `Avalonia MVVM Application` with docking support can be foun
 
 * `Install-Package Dock.Model.ReactiveUI`
 * `Install-Package Dock.Avalonia`
+* `Install-Package Dock.Avalonia.Themes.Default`
 
 ### Nightly Builds
 
