@@ -60,6 +60,7 @@ Add to your `App.xaml` the following styles and resources.
     <StyleInclude Source="avares://Dock.Avalonia/Controls/ProportionalStackPanelSplitter.xaml"/>
     <StyleInclude Source="avares://Dock.Avalonia/Controls/DockTarget.xaml"/>
     <StyleInclude Source="avares://Dock.Avalonia/Controls/DockToolChrome.xaml"/>
+    <StyleInclude Source="avares://Dock.Avalonia/Controls/DockControl.xaml"/>
     <StyleInclude Source="avares://Dock.Avalonia/Controls/MetroWindow.xaml"/>
 </Application.Styles>
 ```
@@ -141,7 +142,7 @@ with the dock control:
         <vm:MainWindowViewModel/>
     </Design.DataContext>
 
-    <idc:DockControl DataContext="{Binding Layout}"/>
+    <idc:DockControl Layout="{Binding Layout}"/>
 
 </Window>
 ```
