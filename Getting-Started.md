@@ -61,6 +61,7 @@ Add to your `App.xaml` the following styles and resources.
     <StyleInclude Source="avares://Dock.Avalonia/Controls/DockTarget.xaml"/>
     <StyleInclude Source="avares://Dock.Avalonia/Controls/DockToolChrome.xaml"/>
     <StyleInclude Source="avares://Dock.Avalonia/Controls/DockControl.xaml"/>
+    <StyleInclude Source="avares://Dock.Avalonia/Controls/NavigationControl.xaml"/>
     <StyleInclude Source="avares://Dock.Avalonia/Controls/MetroWindow.xaml"/>
 </Application.Styles>
 ```
@@ -93,6 +94,8 @@ Add to your `App.xaml` the following styles and resources.
         <StyleInclude Source="avares://Dock.Avalonia/Controls/ProportionalStackPanelSplitter.xaml"/>
         <StyleInclude Source="avares://Dock.Avalonia/Controls/DockTarget.xaml"/>
         <StyleInclude Source="avares://Dock.Avalonia/Controls/DockToolChrome.xaml"/>
+        <StyleInclude Source="avares://Dock.Avalonia/Controls/DockControl.xaml"/>
+        <StyleInclude Source="avares://Dock.Avalonia/Controls/NavigationControl.xaml"/>
         <StyleInclude Source="avares://Dock.Avalonia/Controls/MetroWindow.xaml"/>
     </Application.Styles>
 
