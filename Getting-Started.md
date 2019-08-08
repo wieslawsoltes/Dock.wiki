@@ -690,7 +690,22 @@ namespace AvaloniaDockApplication
 
             this.HostLocator = new Dictionary<string, Func<IDockHost>>
             {
-                [nameof(IDockWindow)] = () => new HostWindow()
+                [nameof(IDockWindow)] = () =>
+                {
+                    var hostWindow = new HostWindow()
+                    {
+                        [!HostWindow.TitleProperty] = new Binding("CurrentView.Title")
+                    };
+
+                    hostWindow.Content = new DockControl()
+                    {
+                        [!DockControl.LayoutProperty] = hostWindow[!HostWindow.DataContextProperty]
+                    };
+
+                    hostWindow.ApplyTemplate();
+
+                    return hostWindow;
+                }
             };
 
             base.InitLayout(layout);
