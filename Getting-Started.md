@@ -424,6 +424,9 @@ namespace AvaloniaDockApplication.ViewModels.Tools
 Create main dock factory to connect data model with view models. Dock factory also initializes the layout tree for dock control.
 
 ```C#
+using System;
+using System.Collections.Generic;
+using Avalonia.Data;
 using AvaloniaDockApplication.Models.Documents;
 using AvaloniaDockApplication.Models.Tools;
 using AvaloniaDockApplication.ViewModels;
@@ -432,8 +435,6 @@ using AvaloniaDockApplication.ViewModels.Tools;
 using Dock.Avalonia.Controls;
 using Dock.Model;
 using Dock.Model.Controls;
-using System;
-using System.Collections.Generic;
 
 namespace AvaloniaDockApplication
 {
