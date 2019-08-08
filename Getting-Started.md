@@ -702,8 +702,6 @@ namespace AvaloniaDockApplication
                         [!DockControl.LayoutProperty] = hostWindow[!HostWindow.DataContextProperty]
                     };
 
-                    hostWindow.ApplyTemplate();
-
                     return hostWindow;
                 }
             };
