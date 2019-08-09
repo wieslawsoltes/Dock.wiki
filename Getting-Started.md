@@ -36,11 +36,11 @@ To use nightly builds add `https://www.myget.org/F/dock-nightly/api/v2` to your 
     <AvaloniaResource Include="Assets\*" />
   </ItemGroup>
   <ItemGroup>
-    <PackageReference Include="Avalonia" Version="0.8.1-cibuild0002425-beta" />
-    <PackageReference Include="Avalonia.Desktop" Version="0.8.1-cibuild0002425-beta" />
-    <PackageReference Include="Avalonia.ReactiveUI" Version="0.8.1-cibuild0002425-beta" />
-    <PackageReference Include="Dock.Avalonia" Version="0.9.0-build20190808-05" />
-    <PackageReference Include="Dock.Model.ReactiveUI" Version="0.9.0-build20190808-05" />
+    <PackageReference Include="Avalonia" Version="0.8.1" />
+    <PackageReference Include="Avalonia.Desktop" Version="0.8.1" />
+    <PackageReference Include="Avalonia.ReactiveUI" Version="0.8.1" />
+    <PackageReference Include="Dock.Avalonia" Version="0.8.1" />
+    <PackageReference Include="Dock.Model.ReactiveUI" Version="0.8.1" />
     <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.0-preview.2" />
   </ItemGroup>
 </Project>
