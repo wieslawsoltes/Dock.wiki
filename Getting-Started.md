@@ -1246,7 +1246,8 @@ namespace AvaloniaDockApplication
     }
 }
 ```
-### App.xaml.cs
+
+# App.xaml.cs
 
 Create and initialize the dock factory and layout in `OnFrameworkInitializationCompleted` method.
 
@@ -1321,7 +1322,7 @@ namespace AvaloniaDockApplication
 }
 ```
 
-### Program.cs
+# Program.cs
 
 ```C#
 using System;
