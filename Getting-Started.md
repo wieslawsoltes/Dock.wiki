@@ -449,7 +449,7 @@ namespace AvaloniaDockApplication.ViewModels.Tools
 Create main dock factory to connect data model with view models. Dock factory also initializes the layout tree for dock control.
 
 ```C#
-﻿using System;
+﻿﻿using System;
 using System.Collections.Generic;
 using Avalonia.Data;
 using AvaloniaDockApplication.Models.Documents;
@@ -672,7 +672,6 @@ namespace AvaloniaDockApplication
             this.ContextLocator = new Dictionary<string, Func<object>>
             {
                 [nameof(IRootDock)] = () => _context,
-                [nameof(IPinDock)] = () => _context,
                 [nameof(IProportionalDock)] = () => _context,
                 [nameof(IDocumentDock)] = () => _context,
                 [nameof(IToolDock)] = () => _context,
