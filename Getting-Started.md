@@ -23,8 +23,8 @@ To use nightly builds add `https://www.myget.org/F/dock-nightly/api/v2` to your 
 ```XML
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <OutputType>Exe</OutputType>
-    <TargetFrameworks>netcoreapp2.2;net461</TargetFrameworks>
+    <OutputType>WinExe</OutputType>
+    <TargetFrameworks>netcoreapp3.1;net461</TargetFrameworks>
   </PropertyGroup>
   <ItemGroup>
     <Compile Update="**\*.xaml.cs">
@@ -36,16 +36,16 @@ To use nightly builds add `https://www.myget.org/F/dock-nightly/api/v2` to your 
     <AvaloniaResource Include="Assets\*" />
   </ItemGroup>
   <ItemGroup>
-    <PackageReference Include="Avalonia" Version="0.8.2" />
-    <PackageReference Include="Avalonia.Desktop" Version="0.8.2" />
-    <PackageReference Include="Avalonia.ReactiveUI" Version="0.8.2" />
-    <PackageReference Include="Dock.Avalonia" Version="0.8.2" />
-    <PackageReference Include="Dock.Avalonia.Themes.Default" Version="0.8.2" />
-    <PackageReference Include="Dock.Model.ReactiveUI" Version="0.8.2" />
-    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.0-preview.2" PrivateAssets="All" />
+    <PackageReference Include="Avalonia" Version="0.10.0-preview5" />
+    <PackageReference Include="Avalonia.Desktop" Version="0.10.0-preview5" />
+    <PackageReference Include="Avalonia.Diagnostics" Version="0.10.0-preview5" />
+    <PackageReference Include="Avalonia.ReactiveUI" Version="0.10.0-preview5" />
+    <PackageReference Include="Dock.Avalonia" Version="0.10.0-preview5" />
+    <PackageReference Include="Dock.Avalonia.Themes.Default" Version="0.10.0-preview5" />
+    <PackageReference Include="Dock.Model.ReactiveUI" Version="0.10.0-preview5" />
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.0" PrivateAssets="All" />
   </ItemGroup>
 </Project>
-=
 ```
 
 # App.xaml
@@ -111,6 +111,8 @@ with the dock control:
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
         x:Class="AvaloniaDockApplication.Views.MainWindow"
+        Width="800" Height="450" WindowState="Normal"
+        Background="{DynamicResource ThemeBackgroundBrush}"
         Icon="/Assets/avalonia-logo.ico"
         Title="AvaloniaDockApplication">
 
@@ -125,7 +127,7 @@ with the dock control:
 
 # MainWindowViewModel.cs
 
-Add `Dock` related properties `Factory`, `Layout` and `CurrentView` to the  main window view model.
+Add `Dock` related properties `Factory`, `Layout` and `CurrentView` to the  main window viewmodel.
 
 ```C#
 using Dock.Model;
@@ -135,17 +137,17 @@ namespace AvaloniaDockApplication.ViewModels
 {
     public class MainWindowViewModel : ViewModelBase
     {
-        private IDockFactory _factory;
-        private IView _layout;
+        private IFactory _factory;
+        private IDock _layout;
         private string _currentView;
 
-        public IDockFactory Factory
+        public IFactory Factory
         {
             get => _factory;
             set => this.RaiseAndSetIfChanged(ref _factory, value);
         }
 
-        public IView Layout
+        public IDock Layout
         {
             get => _layout;
             set => this.RaiseAndSetIfChanged(ref _layout, value);
@@ -292,14 +294,24 @@ Create view models.
 ### MainViewModel.cs
 
 ```C#
+using System;
 using Dock.Model;
+using Dock.Model.Controls;
 
 namespace AvaloniaDockApplication.ViewModels
 {
-    public class MainViewModel : DockBase
+    public class MainViewModel : RootDock
     {
+        public override IDockable Clone()
+        {
+            var mainViewModel = new MainViewModel();
+
+            CloneHelper.CloneDockProperties(this, mainViewModel);
+            CloneHelper.CloneRootDockProperties(this, mainViewModel);
+
+            return mainViewModel;
+        }
     }
-}
 ```
 
 ### Document1ViewModel.cs
@@ -309,7 +321,7 @@ using Dock.Model.Controls;
 
 namespace AvaloniaDockApplication.ViewModels.Documents
 {
-    public class Document1ViewModel : DocumentTab
+    public class Document1ViewModel : Document
     {
     }
 }
@@ -322,7 +334,7 @@ using Dock.Model.Controls;
 
 namespace AvaloniaDockApplication.ViewModels.Documents
 {
-    public class Document2ViewModel : DocumentTab
+    public class Document2ViewModel : Document
     {
     }
 }
@@ -335,7 +347,7 @@ using Dock.Model.Controls;
 
 namespace AvaloniaDockApplication.ViewModels.Tools
 {
-    public class LeftBottomTool1ViewModel : ToolTab
+    public class LeftBottomTool1ViewModel : Tool
     {
     }
 }
@@ -348,7 +360,7 @@ using Dock.Model.Controls;
 
 namespace AvaloniaDockApplication.ViewModels.Tools
 {
-    public class LeftBottomTool2ViewModel : ToolTab
+    public class LeftBottomTool2ViewModel : Tool
     {
     }
 }
@@ -361,7 +373,7 @@ using Dock.Model.Controls;
 
 namespace AvaloniaDockApplication.ViewModels.Tools
 {
-    public class LeftTopTool1ViewModel : ToolTab
+    public class LeftTopTool1ViewModel : Tool
     {
     }
 }
@@ -374,7 +386,20 @@ using Dock.Model.Controls;
 
 namespace AvaloniaDockApplication.ViewModels.Tools
 {
-    public class LeftTopTool2ViewModel : ToolTab
+    public class LeftTopTool2ViewModel : Tool
+    {
+    }
+}
+```
+
+### RightBottomTool1ViewModel.cs
+
+```C#
+using Dock.Model.Controls;
+
+namespace AvaloniaDockApplication.ViewModels.Tools
+{
+    public class RightBottomTool1ViewModel : Tool
     {
     }
 }
@@ -387,7 +412,7 @@ using Dock.Model.Controls;
 
 namespace AvaloniaDockApplication.ViewModels.Tools
 {
-    public class RightBottomTool2ViewModel : ToolTab
+    public class RightBottomTool2ViewModel : Tool
     {
     }
 }
@@ -400,7 +425,7 @@ using Dock.Model.Controls;
 
 namespace AvaloniaDockApplication.ViewModels.Tools
 {
-    public class RightTopTool1ViewModel : ToolTab
+    public class RightTopTool1ViewModel : Tool
     {
     }
 }
@@ -413,7 +438,7 @@ using Dock.Model.Controls;
 
 namespace AvaloniaDockApplication.ViewModels.Tools
 {
-    public class RightTopTool2ViewModel : ToolTab
+    public class RightTopTool2ViewModel : Tool
     {
     }
 }
@@ -438,7 +463,7 @@ using Dock.Model.Controls;
 
 namespace AvaloniaDockApplication
 {
-    public class MainDockFactory : DockFactory
+    public class MainDockFactory : Factory
     {
         private object _context;
 
@@ -509,31 +534,31 @@ namespace AvaloniaDockApplication
                 Title = "RightBottom2"
             };
 
-            var mainLayout = new LayoutDock
+            var mainLayout = new ProportionalDock
             {
                 Id = "MainLayout",
                 Title = "MainLayout",
                 Proportion = double.NaN,
                 Orientation = Orientation.Horizontal,
-                CurrentView = null,
-                Views = CreateList<IView>
+                ActiveDockable = null,
+                VisibleDockables = CreateList<IDockable>
                 (
-                    new LayoutDock
+                    new ProportionalDock
                     {
                         Id = "LeftPane",
                         Title = "LeftPane",
                         Proportion = double.NaN,
                         Orientation = Orientation.Vertical,
-                        CurrentView = null,
-                        Views = CreateList<IView>
+                        ActiveDockable = null,
+                        VisibleDockables = CreateList<IDockable>
                         (
                             new ToolDock
                             {
                                 Id = "LeftPaneTop",
                                 Title = "LeftPaneTop",
                                 Proportion = double.NaN,
-                                CurrentView = leftTopTool1,
-                                Views = CreateList<IView>
+                                ActiveDockable = leftTopTool1,
+                                VisibleDockables = CreateList<IDockable>
                                 (
                                     leftTopTool1,
                                     leftTopTool2
@@ -549,8 +574,8 @@ namespace AvaloniaDockApplication
                                 Id = "LeftPaneBottom",
                                 Title = "LeftPaneBottom",
                                 Proportion = double.NaN,
-                                CurrentView = leftBottomTool1,
-                                Views = CreateList<IView>
+                                ActiveDockable = leftBottomTool1,
+                                VisibleDockables = CreateList<IDockable>
                                 (
                                     leftBottomTool1,
                                     leftBottomTool2
@@ -568,8 +593,8 @@ namespace AvaloniaDockApplication
                         Id = "DocumentsPane",
                         Title = "DocumentsPane",
                         Proportion = double.NaN,
-                        CurrentView = document1,
-                        Views = CreateList<IView>
+                        ActiveDockable = document1,
+                        VisibleDockables = CreateList<IDockable>
                         (
                             document1,
                             document2
@@ -580,22 +605,22 @@ namespace AvaloniaDockApplication
                         Id = "RightSplitter",
                         Title = "RightSplitter"
                     },
-                    new LayoutDock
+                    new ProportionalDock
                     {
                         Id = "RightPane",
                         Title = "RightPane",
                         Proportion = double.NaN,
                         Orientation = Orientation.Vertical,
-                        CurrentView = null,
-                        Views = CreateList<IView>
+                        ActiveDockable = null,
+                        VisibleDockables = CreateList<IDockable>
                         (
                             new ToolDock
                             {
                                 Id = "RightPaneTop",
                                 Title = "RightPaneTop",
                                 Proportion = double.NaN,
-                                CurrentView = rightTopTool1,
-                                Views = CreateList<IView>
+                                ActiveDockable = rightTopTool1,
+                                VisibleDockables = CreateList<IDockable>
                                 (
                                     rightTopTool1,
                                     rightTopTool2
@@ -611,8 +636,8 @@ namespace AvaloniaDockApplication
                                 Id = "RightPaneBottom",
                                 Title = "RightPaneBottom",
                                 Proportion = double.NaN,
-                                CurrentView = rightBottomTool1,
-                                Views = CreateList<IView>
+                                ActiveDockable = rightBottomTool1,
+                                VisibleDockables = CreateList<IDockable>
                                 (
                                     rightBottomTool1,
                                     rightBottomTool2
@@ -627,17 +652,17 @@ namespace AvaloniaDockApplication
             {
                 Id = "Main",
                 Title = "Main",
-                CurrentView = mainLayout,
-                Views = CreateList<IView>(mainLayout)
+                ActiveDockable = mainLayout,
+                VisibleDockables = CreateList<IDockable>(mainLayout)
             };
 
             var root = CreateRootDock();
 
             root.Id = "Root";
             root.Title = "Root";
-            root.CurrentView = mainView;
-            root.DefaultView = mainView;
-            root.Views = CreateList<IView>(mainView);
+            root.ActiveDockable = mainView;
+            root.DefaultDockable = mainView;
+            root.VisibleDockables = CreateList<IDockable>(mainView);
             root.Top = CreatePinDock();
             root.Top.Alignment = Alignment.Top;
             root.Bottom = CreatePinDock();
@@ -650,19 +675,19 @@ namespace AvaloniaDockApplication
             return root;
         }
 
-        public override void InitLayout(IView layout)
+        public override void InitLayout(IDockable layout)
         {
             this.ContextLocator = new Dictionary<string, Func<object>>
             {
                 [nameof(IRootDock)] = () => _context,
                 [nameof(IPinDock)] = () => _context,
-                [nameof(ILayoutDock)] = () => _context,
+                [nameof(IProportionalDock)] = () => _context,
                 [nameof(IDocumentDock)] = () => _context,
                 [nameof(IToolDock)] = () => _context,
                 [nameof(ISplitterDock)] = () => _context,
                 [nameof(IDockWindow)] = () => _context,
-                [nameof(IDocumentTab)] = () => _context,
-                [nameof(IToolTab)] = () => _context,
+                [nameof(IDocument)] = () => _context,
+                [nameof(ITool)] = () => _context,
                 ["Document1"] = () => new Document1(),
                 ["Document2"] = () => new Document2(),
                 ["LeftTop1"] = () => new LeftTopTool1(),
@@ -689,22 +714,20 @@ namespace AvaloniaDockApplication
                 ["Main"] = () => _context,
             };
 
-            this.HostLocator = new Dictionary<string, Func<IDockHost>>
+            this.HostWindowLocator = new Dictionary<string, Func<IHostWindow>>
             {
                 [nameof(IDockWindow)] = () =>
                 {
                     var hostWindow = new HostWindow()
                     {
-                        [!HostWindow.TitleProperty] = new Binding("CurrentView.Title")
+                        [!HostWindow.TitleProperty] = new Binding("ActiveDockable.Title")
                     };
-
-                    hostWindow.Content = new DockControl()
-                    {
-                        [!DockControl.LayoutProperty] = hostWindow[!HostWindow.DataContextProperty]
-                    };
-
                     return hostWindow;
                 }
+            };
+
+            this.DockableLocator = new Dictionary<string, Func<IDockable>>
+            {
             };
 
             base.InitLayout(layout);
@@ -1218,44 +1241,19 @@ namespace AvaloniaDockApplication
 
         public bool Match(object data)
         {
-            return data is ViewModelBase || data is IView;
+            return data is ViewModelBase || data is IDockable;
         }
     }
 }
 ```
+### App.xaml.cs
 
-# Program.cs
-
-Create and initialize the dock factory and layout.
-
-```C#
-var factory = new MainDockFactory(new DemoData());
-var layout = factory.CreateLayout();
-factory.InitLayout(layout);
-
-var window = new MainWindow
-{
-    DataContext = new MainWindowViewModel()
-    {
-        Factory = factory,
-        Layout = layout
-    }
-};
-
-app.Run(window);
-
-if (layout is IDock dock)
-{
-    dock.Close();
-}
-```
-
-### Final Program.cs
+Create and initialize the dock factory and layout in `OnFrameworkInitializationCompleted` method.
 
 ```C#
-using System;
 using Avalonia;
-using Avalonia.Logging.Serilog;
+using Avalonia.Controls.ApplicationLifetimes;
+using Avalonia.Markup.Xaml;
 using AvaloniaDockApplication.Models;
 using AvaloniaDockApplication.ViewModels;
 using AvaloniaDockApplication.Views;
@@ -1263,43 +1261,82 @@ using Dock.Model;
 
 namespace AvaloniaDockApplication
 {
-    class Program
+    public class App : Application
     {
-        // Initialization code. Don't use any Avalonia, third-party APIs or any
-        // SynchronizationContext-reliant code before AppMain is called: things aren't initialized
-        // yet and stuff might break.
-        public static void Main(string[] args) => BuildAvaloniaApp().Start(AppMain, args);
+        public override void Initialize()
+        {
+            AvaloniaXamlLoader.Load(this);
+        }
 
-        // Avalonia configuration, don't remove; also used by visual designer.
-        public static AppBuilder BuildAvaloniaApp()
-            => AppBuilder.Configure<App>()
-                .UsePlatformDetect()
-                .LogToDebug();
-
-        // Your application's entry point. Here you can initialize your MVVM framework, DI
-        // container, etc.
-        private static void AppMain(Application app, string[] args)
+        public override void OnFrameworkInitializationCompleted()
         {
             var factory = new MainDockFactory(new DemoData());
             var layout = factory.CreateLayout();
             factory.InitLayout(layout);
 
-            var window = new MainWindow
+            var mainWindowViewModel = new MainWindowViewModel()
             {
-                DataContext = new MainWindowViewModel()
-                {
-                    Factory = factory,
-                    Layout = layout
-                }
+                Factory = factory,
+                Layout = layout
             };
 
-            app.Run(window);
-
-            if (layout is IDock dock)
+            if (ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktopLifetime)
             {
-                dock.Close();
+                
+                var mainWindow = new MainWindow
+                {
+                    DataContext = mainWindowViewModel
+                };
+
+                mainWindow.Closing += (sender, e) =>
+                {
+                    if (layout is IDock dock)
+                    {
+                        dock.Close();
+                    }
+                };
+
+                desktopLifetime.MainWindow = mainWindow;
+
+                desktopLifetime.Exit += (sennder, e) =>
+                {
+                    if (layout is IDock dock)
+                    {
+                        dock.Close();
+                    }
+                };
             }
+            else if (ApplicationLifetime is ISingleViewApplicationLifetime singleViewLifetime)
+            {
+                var mainView = new MainView()
+                {
+                    DataContext = mainWindowViewModel
+                };
+
+                singleViewLifetime.MainView = mainView;
+            }
+            base.OnFrameworkInitializationCompleted();
         }
+    }
+}
+```
+
+### Program.cs
+
+```C#
+using System;
+using Avalonia;
+
+namespace AvaloniaDockApplication
+{
+    class Program
+    {
+        public static void Main(string[] args) => BuildAvaloniaApp().StartWithClassicDesktopLifetime(args);
+
+        public static AppBuilder BuildAvaloniaApp()
+            => AppBuilder.Configure<App>()
+                .UsePlatformDetect()
+                .LogToDebug();
     }
 }
 ```
