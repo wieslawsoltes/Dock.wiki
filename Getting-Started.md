@@ -1200,7 +1200,7 @@ namespace AvaloniaDockApplication.Views.Tools
 
 # ViewLocator.cs
 
-Add support for `IView` in default `ViewLocator`.
+Add support for `IDockable` in default `ViewLocator`.
 
 ```C#
 public bool Match(object data)
