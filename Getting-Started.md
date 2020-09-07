@@ -449,7 +449,7 @@ namespace AvaloniaDockApplication.ViewModels.Tools
 Create main dock factory to connect data model with view models. Dock factory also initializes the layout tree for dock control.
 
 ```C#
-using System;
+﻿using System;
 using System.Collections.Generic;
 using Avalonia.Data;
 using AvaloniaDockApplication.Models.Documents;
@@ -663,14 +663,6 @@ namespace AvaloniaDockApplication
             root.ActiveDockable = mainView;
             root.DefaultDockable = mainView;
             root.VisibleDockables = CreateList<IDockable>(mainView);
-            root.Top = CreatePinDock();
-            root.Top.Alignment = Alignment.Top;
-            root.Bottom = CreatePinDock();
-            root.Bottom.Alignment = Alignment.Bottom;
-            root.Left = CreatePinDock();
-            root.Left.Alignment = Alignment.Left;
-            root.Right = CreatePinDock();
-            root.Right.Alignment = Alignment.Right;
 
             return root;
         }
