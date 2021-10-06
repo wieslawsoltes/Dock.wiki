@@ -24,26 +24,18 @@ To use nightly builds add `https://www.myget.org/F/dock-nightly/api/v2` to your 
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
-    <TargetFrameworks>netcoreapp3.1;net461</TargetFrameworks>
+    <TargetFramework>net5.0</TargetFramework>
   </PropertyGroup>
   <ItemGroup>
-    <Compile Update="**\*.xaml.cs">
-      <DependentUpon>%(Filename)</DependentUpon>
-    </Compile>
-    <AvaloniaResource Include="**\*.xaml">
-      <SubType>Designer</SubType>
-    </AvaloniaResource>
     <AvaloniaResource Include="Assets\*" />
   </ItemGroup>
   <ItemGroup>
-    <PackageReference Include="Avalonia" Version="0.10.0-preview5" />
-    <PackageReference Include="Avalonia.Desktop" Version="0.10.0-preview5" />
-    <PackageReference Include="Avalonia.Diagnostics" Version="0.10.0-preview5" />
-    <PackageReference Include="Avalonia.ReactiveUI" Version="0.10.0-preview5" />
-    <PackageReference Include="Dock.Avalonia" Version="0.10.0-preview5" />
-    <PackageReference Include="Dock.Avalonia.Themes.Default" Version="0.10.0-preview5" />
-    <PackageReference Include="Dock.Model.ReactiveUI" Version="0.10.0-preview5" />
-    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.0" PrivateAssets="All" />
+    <PackageReference Include="Avalonia" Version="0.10.7" />
+    <PackageReference Include="Avalonia.Desktop" Version="0.10.7" />
+    <PackageReference Include="Avalonia.Diagnostics" Version="0.10.7" />
+    <PackageReference Include="Avalonia.ReactiveUI" Version="0.10.7" />
+    <PackageReference Include="Dock.Avalonia" Version="0.10.7" />
+    <PackageReference Include="Dock.Model.ReactiveUI" Version="0.10.7" />
   </ItemGroup>
 </Project>
 ```
@@ -56,9 +48,8 @@ Add to your `App.xaml` the following styles.
 
 ```XAML
 <Application.Styles>
-    <StyleInclude Source="avares://Avalonia.Themes.Default/DefaultTheme.xaml"/>
-    <StyleInclude Source="avares://Avalonia.Themes.Default/Accents/BaseLight.xaml"/>
-    <StyleInclude Source="avares://Dock.Avalonia.Themes.Default/DefaultTheme.xaml"/>
+    <FluentTheme Mode="Light"/>
+    <StyleInclude Source="avares://Dock.Avalonia/Themes/FluentTheme.axaml"/>
 </Application.Styles>
 ```
 
@@ -74,9 +65,8 @@ Add to your `App.xaml` the following styles.
     </Application.DataTemplates>
 
     <Application.Styles>
-        <StyleInclude Source="avares://Avalonia.Themes.Default/DefaultTheme.xaml"/>
-        <StyleInclude Source="avares://Avalonia.Themes.Default/Accents/BaseLight.xaml"/>
-        <StyleInclude Source="avares://Dock.Avalonia.Themes.Default/DefaultTheme.xaml"/>
+        <FluentTheme Mode="Light"/>
+        <StyleInclude Source="avares://Dock.Avalonia/Themes/FluentTheme.axaml"/>
     </Application.Styles>
 
 </Application>
@@ -130,7 +120,7 @@ with the dock control:
 Add `Dock` related properties `Factory`, `Layout` and `CurrentView` to the  main window viewmodel.
 
 ```C#
-using Dock.Model;
+using Dock.Model.Core;
 using ReactiveUI;
 
 namespace AvaloniaDockApplication.ViewModels
@@ -166,23 +156,12 @@ namespace AvaloniaDockApplication.ViewModels
 
 Create data model.
 
-### Document1.cs
+### TestDocument.cs
 
 ```C#
 namespace AvaloniaDockApplication.Models.Documents
 {
-    public class Document1
-    {
-    }
-}
-```
-
-### Document2.cs
-
-```C#
-namespace AvaloniaDockApplication.Models.Documents
-{
-    public class Document2
+    public class TestDocument
     {
     }
 }
@@ -210,12 +189,12 @@ namespace AvaloniaDockApplication.Models.Tools
 }
 ```
 
-### LeftBottomTool2.cs
+### LeftTopTool1
 
 ```C#
 namespace AvaloniaDockApplication.Models.Tools
 {
-    public class LeftBottomTool2
+    public class LeftTopTool1
     {
     }
 }
@@ -254,12 +233,12 @@ namespace AvaloniaDockApplication.Models.Tools
 }
 ```
 
-### RightBottomTool2.cs
+### RightTopTool1.cs
 
 ```C#
 namespace AvaloniaDockApplication.Models.Tools
 {
-    public class RightBottomTool2
+    public class RightTopTool1
     {
     }
 }
@@ -294,47 +273,24 @@ Create view models.
 ### MainViewModel.cs
 
 ```C#
-using System;
-using Dock.Model;
-using Dock.Model.Controls;
+using Dock.Model.ReactiveUI.Controls;
 
 namespace AvaloniaDockApplication.ViewModels
 {
     public class MainViewModel : RootDock
     {
-        public override IDockable Clone()
-        {
-            var mainViewModel = new MainViewModel();
-
-            CloneHelper.CloneDockProperties(this, mainViewModel);
-            CloneHelper.CloneRootDockProperties(this, mainViewModel);
-
-            return mainViewModel;
-        }
-    }
-```
-
-### Document1ViewModel.cs
-
-```C#
-using Dock.Model.Controls;
-
-namespace AvaloniaDockApplication.ViewModels.Documents
-{
-    public class Document1ViewModel : Document
-    {
     }
 }
 ```
 
-### Document2ViewModel.cs
+### TestDocumentViewModel.cs
 
 ```C#
-using Dock.Model.Controls;
+using Dock.Model.ReactiveUI.Controls;
 
 namespace AvaloniaDockApplication.ViewModels.Documents
 {
-    public class Document2ViewModel : Document
+    public class TestDocumentViewModel : Document
     {
     }
 }
@@ -343,7 +299,7 @@ namespace AvaloniaDockApplication.ViewModels.Documents
 ### LeftBottomTool1ViewModel.cs
 
 ```C#
-using Dock.Model.Controls;
+using Dock.Model.ReactiveUI.Controls;
 
 namespace AvaloniaDockApplication.ViewModels.Tools
 {
@@ -356,7 +312,7 @@ namespace AvaloniaDockApplication.ViewModels.Tools
 ### LeftBottomTool2ViewModel.cs
 
 ```C#
-using Dock.Model.Controls;
+using Dock.Model.ReactiveUI.Controls;
 
 namespace AvaloniaDockApplication.ViewModels.Tools
 {
@@ -369,7 +325,7 @@ namespace AvaloniaDockApplication.ViewModels.Tools
 ### LeftTopTool1ViewModel.cs
 
 ```C#
-using Dock.Model.Controls;
+using Dock.Model.ReactiveUI.Controls;
 
 namespace AvaloniaDockApplication.ViewModels.Tools
 {
@@ -382,7 +338,7 @@ namespace AvaloniaDockApplication.ViewModels.Tools
 ### LeftTopTool2ViewModel.cs
 
 ```C#
-using Dock.Model.Controls;
+using Dock.Model.ReactiveUI.Controls;
 
 namespace AvaloniaDockApplication.ViewModels.Tools
 {
@@ -395,7 +351,7 @@ namespace AvaloniaDockApplication.ViewModels.Tools
 ### RightBottomTool1ViewModel.cs
 
 ```C#
-using Dock.Model.Controls;
+using Dock.Model.ReactiveUI.Controls;
 
 namespace AvaloniaDockApplication.ViewModels.Tools
 {
@@ -408,7 +364,7 @@ namespace AvaloniaDockApplication.ViewModels.Tools
 ### RightBottomTool2ViewModel.cs
 
 ```C#
-using Dock.Model.Controls;
+using Dock.Model.ReactiveUI.Controls;
 
 namespace AvaloniaDockApplication.ViewModels.Tools
 {
@@ -421,7 +377,7 @@ namespace AvaloniaDockApplication.ViewModels.Tools
 ### RightTopTool1ViewModel.cs
 
 ```C#
-using Dock.Model.Controls;
+using Dock.Model.ReactiveUI.Controls;
 
 namespace AvaloniaDockApplication.ViewModels.Tools
 {
@@ -434,7 +390,7 @@ namespace AvaloniaDockApplication.ViewModels.Tools
 ### RightTopTool2ViewModel.cs
 
 ```C#
-using Dock.Model.Controls;
+using Dock.Model.ReactiveUI.Controls;
 
 namespace AvaloniaDockApplication.ViewModels.Tools
 {
@@ -449,8 +405,9 @@ namespace AvaloniaDockApplication.ViewModels.Tools
 Create main dock factory to connect data model with view models. Dock factory also initializes the layout tree for dock control.
 
 ```C#
-﻿﻿using System;
+using System;
 using System.Collections.Generic;
+using System.Linq;
 using Avalonia.Data;
 using AvaloniaDockApplication.Models.Documents;
 using AvaloniaDockApplication.Models.Tools;
@@ -458,29 +415,33 @@ using AvaloniaDockApplication.ViewModels;
 using AvaloniaDockApplication.ViewModels.Documents;
 using AvaloniaDockApplication.ViewModels.Tools;
 using Dock.Avalonia.Controls;
-using Dock.Model;
 using Dock.Model.Controls;
+using Dock.Model.Core;
+using Dock.Model.ReactiveUI;
+using Dock.Model.ReactiveUI.Controls;
+using ReactiveUI;
 
 namespace AvaloniaDockApplication
 {
     public class MainDockFactory : Factory
     {
-        private object _context;
+        private IDocumentDock _documentDock;
+        private readonly object _context;
 
         public MainDockFactory(object context)
         {
             _context = context;
         }
-
-        public override IDock CreateLayout()
+ 
+        public override IRootDock CreateLayout()
         {
-            var document1 = new Document1ViewModel
+            var document1 = new TestDocumentViewModel
             {
                 Id = "Document1",
                 Title = "Document1"
             };
 
-            var document2 = new Document2ViewModel
+            var document2 = new TestDocumentViewModel
             {
                 Id = "Document2",
                 Title = "Document2"
@@ -534,6 +495,29 @@ namespace AvaloniaDockApplication
                 Title = "RightBottom2"
             };
 
+            var documentDock = new DocumentDock
+            {
+                Id = "DocumentsPane",
+                Title = "DocumentsPane",
+                Proportion = double.NaN,
+                ActiveDockable = document1,
+                VisibleDockables = CreateList<IDockable>
+                (
+                    document1,
+                    document2
+                )
+            };
+
+            documentDock.CanCreateDocument = true;
+            documentDock.CreateDocument = ReactiveCommand.Create(() =>
+            {
+                var index = documentDock.VisibleDockables?.Count + 1;
+                var document = new TestDocumentViewModel {Id = $"Document{index}", Title = $"Document{index}"};
+                this.AddDockable(documentDock, document);
+                this.SetActiveDockable(document);
+                this.SetFocusedDockable(documentDock, document);
+            });
+
             var mainLayout = new ProportionalDock
             {
                 Id = "MainLayout",
@@ -562,9 +546,11 @@ namespace AvaloniaDockApplication
                                 (
                                     leftTopTool1,
                                     leftTopTool2
-                                )
+                                ),
+                                Alignment = Alignment.Left,
+                                GripMode = GripMode.Visible
                             },
-                            new SplitterDock()
+                            new SplitterDockable()
                             {
                                 Id = "LeftPaneTopSplitter",
                                 Title = "LeftPaneTopSplitter"
@@ -579,28 +565,19 @@ namespace AvaloniaDockApplication
                                 (
                                     leftBottomTool1,
                                     leftBottomTool2
-                                )
+                                ),
+                                Alignment = Alignment.Left,
+                                GripMode = GripMode.Visible
                             }
                         )
                     },
-                    new SplitterDock()
+                    new SplitterDockable()
                     {
                         Id = "LeftSplitter",
                         Title = "LeftSplitter"
                     },
-                    new DocumentDock
-                    {
-                        Id = "DocumentsPane",
-                        Title = "DocumentsPane",
-                        Proportion = double.NaN,
-                        ActiveDockable = document1,
-                        VisibleDockables = CreateList<IDockable>
-                        (
-                            document1,
-                            document2
-                        )
-                    },
-                    new SplitterDock()
+                    documentDock,
+                    new SplitterDockable()
                     {
                         Id = "RightSplitter",
                         Title = "RightSplitter"
@@ -624,9 +601,11 @@ namespace AvaloniaDockApplication
                                 (
                                     rightTopTool1,
                                     rightTopTool2
-                                )
+                                ),
+                                Alignment = Alignment.Right,
+                                GripMode = GripMode.Visible
                             },
-                            new SplitterDock()
+                            new SplitterDockable()
                             {
                                 Id = "RightPaneTopSplitter",
                                 Title = "RightPaneTopSplitter"
@@ -641,7 +620,9 @@ namespace AvaloniaDockApplication
                                 (
                                     rightBottomTool1,
                                     rightBottomTool2
-                                )
+                                ),
+                                Alignment = Alignment.Right,
+                                GripMode = GripMode.Visible
                             }
                         )
                     }
@@ -664,6 +645,8 @@ namespace AvaloniaDockApplication
             root.DefaultDockable = mainView;
             root.VisibleDockables = CreateList<IDockable>(mainView);
 
+            _documentDock = documentDock;
+
             return root;
         }
 
@@ -675,12 +658,12 @@ namespace AvaloniaDockApplication
                 [nameof(IProportionalDock)] = () => _context,
                 [nameof(IDocumentDock)] = () => _context,
                 [nameof(IToolDock)] = () => _context,
-                [nameof(ISplitterDock)] = () => _context,
+                [nameof(ISplitterDockable)] = () => _context,
                 [nameof(IDockWindow)] = () => _context,
                 [nameof(IDocument)] = () => _context,
                 [nameof(ITool)] = () => _context,
-                ["Document1"] = () => new Document1(),
-                ["Document2"] = () => new Document2(),
+                ["Document1"] = () => new TestDocument(),
+                ["Document2"] = () => new TestDocument(),
                 ["LeftTop1"] = () => new LeftTopTool1(),
                 ["LeftTop2"] = () => new LeftTopTool2(),
                 ["LeftBottom1"] = () => new LeftBottomTool1(),
@@ -722,6 +705,9 @@ namespace AvaloniaDockApplication
             };
 
             base.InitLayout(layout);
+
+            this.SetActiveDockable(_documentDock);
+            this.SetFocusedDockable(_documentDock, _documentDock.VisibleDockables?.FirstOrDefault());
         }
     }
 }
@@ -769,10 +755,10 @@ namespace AvaloniaDockApplication.Views
 }
 ```
 
-### Document1View.xaml
+### TestDocumentView.axaml
 
 ```XAML
-<UserControl x:Class="AvaloniaDockApplication.Views.Documents.Document1View"
+<UserControl x:Class="AvaloniaDockApplication.Views.Documents.TestDocumentView"
              xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
@@ -788,7 +774,7 @@ namespace AvaloniaDockApplication.Views
 </UserControl>
 ```
 
-### Document1View.xaml.cs
+### TestDocumentView.xaml.cs
 
 ```C#
 using Avalonia.Controls;
@@ -796,51 +782,9 @@ using Avalonia.Markup.Xaml;
 
 namespace AvaloniaDockApplication.Views.Documents
 {
-    public class Document1View : UserControl
+    public class TestDocumentView : UserControl
     {
-        public Document1View()
-        {
-            this.InitializeComponent();
-        }
-
-        private void InitializeComponent()
-        {
-            AvaloniaXamlLoader.Load(this);
-        }
-    }
-}
-```
-
-### Document2View.xaml
-
-```XAML
-<UserControl x:Class="AvaloniaDockApplication.Views.Documents.Document2View"
-             xmlns="https://github.com/avaloniaui"
-             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-             mc:Ignorable="d" d:DesignWidth="300" d:DesignHeight="400">
-    <Grid Focusable="True" Background="Gray">
-        <StackPanel>
-            <TextBlock Text="{Binding Id}"/>
-            <TextBlock Text="{Binding Title}"/>
-            <TextBlock Text="{Binding Context}"/>
-        </StackPanel>
-    </Grid>
-</UserControl>
-```
-
-### Document2View.xaml.cs
-
-```C#
-using Avalonia.Controls;
-using Avalonia.Markup.Xaml;
-
-namespace AvaloniaDockApplication.Views.Documents
-{
-    public class Document2View : UserControl
-    {
-        public Document2View()
+        public TestDocumentView()
         {
             this.InitializeComponent();
         }
@@ -1207,7 +1151,7 @@ using System;
 using Avalonia.Controls;
 using Avalonia.Controls.Templates;
 using AvaloniaDockApplication.ViewModels;
-using Dock.Model;
+using Dock.Model.Core;
 
 namespace AvaloniaDockApplication
 {
@@ -1234,6 +1178,7 @@ namespace AvaloniaDockApplication
         }
     }
 }
+
 ```
 
 # App.xaml.cs
@@ -1247,7 +1192,7 @@ using Avalonia.Markup.Xaml;
 using AvaloniaDockApplication.Models;
 using AvaloniaDockApplication.ViewModels;
 using AvaloniaDockApplication.Views;
-using Dock.Model;
+using Dock.Model.Core;
 
 namespace AvaloniaDockApplication
 {
@@ -1278,21 +1223,27 @@ namespace AvaloniaDockApplication
                     DataContext = mainWindowViewModel
                 };
 
-                mainWindow.Closing += (sender, e) =>
+                mainWindow.Closing += (_, _) =>
                 {
                     if (layout is IDock dock)
                     {
-                        dock.Close();
+                        if (dock.Close.CanExecute(null))
+                        {
+                            dock.Close.Execute(null);
+                        }
                     }
                 };
 
                 desktopLifetime.MainWindow = mainWindow;
 
-                desktopLifetime.Exit += (sennder, e) =>
+                desktopLifetime.Exit += (_, _) =>
                 {
                     if (layout is IDock dock)
                     {
-                        dock.Close();
+                        if (dock.Close.CanExecute(null))
+                        {
+                            dock.Close.Execute(null);
+                        }
                     }
                 };
             }
@@ -1314,8 +1265,8 @@ namespace AvaloniaDockApplication
 # Program.cs
 
 ```C#
-using System;
 using Avalonia;
+using Avalonia.ReactiveUI;
 
 namespace AvaloniaDockApplication
 {
@@ -1326,7 +1277,8 @@ namespace AvaloniaDockApplication
         public static AppBuilder BuildAvaloniaApp()
             => AppBuilder.Configure<App>()
                 .UsePlatformDetect()
-                .LogToDebug();
+                .UseReactiveUI()
+                .LogToTrace();
     }
 }
 ```
