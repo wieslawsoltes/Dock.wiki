@@ -1159,7 +1159,7 @@ namespace AvaloniaDockApplication.Views.Tools
 }
 ```
 
-# ViewLocator.cs
+# View Locator
 
 Add support for `IDockable` in default `ViewLocator`.
 
