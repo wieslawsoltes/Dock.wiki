@@ -426,7 +426,7 @@ namespace AvaloniaDockApplication.ViewModels.Tools
 }
 ```
 
-# MainDockFactory.cs
+### MainDockFactory.cs
 
 Create main dock factory to connect data model with view models. Dock factory also initializes the layout tree for dock control.
 
