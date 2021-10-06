@@ -114,43 +114,6 @@ with the dock control:
 </Window>
 ```
 
-# MainWindowViewModel.cs
-
-Add `Dock` related properties `Factory`, `Layout` and `CurrentView` to the  main window viewmodel.
-
-```C#
-using Dock.Model.Core;
-using ReactiveUI;
-
-namespace AvaloniaDockApplication.ViewModels
-{
-    public class MainWindowViewModel : ViewModelBase
-    {
-        private IFactory _factory;
-        private IDock _layout;
-        private string _currentView;
-
-        public IFactory Factory
-        {
-            get => _factory;
-            set => this.RaiseAndSetIfChanged(ref _factory, value);
-        }
-
-        public IDock Layout
-        {
-            get => _layout;
-            set => this.RaiseAndSetIfChanged(ref _layout, value);
-        }
-
-        public string CurrentView
-        {
-            get => _currentView;
-            set => this.RaiseAndSetIfChanged(ref _currentView, value);
-        }
-    }
-}
-```
-
 # Models
 
 Create data model.
@@ -268,6 +231,43 @@ namespace AvaloniaDockApplication.Models
 # ViewModels
 
 Create view models.
+
+### MainWindowViewModel.cs
+
+Add `Dock` related properties `Factory`, `Layout` and `CurrentView` to the  main window viewmodel.
+
+```C#
+using Dock.Model.Core;
+using ReactiveUI;
+
+namespace AvaloniaDockApplication.ViewModels
+{
+    public class MainWindowViewModel : ViewModelBase
+    {
+        private IFactory _factory;
+        private IDock _layout;
+        private string _currentView;
+
+        public IFactory Factory
+        {
+            get => _factory;
+            set => this.RaiseAndSetIfChanged(ref _factory, value);
+        }
+
+        public IDock Layout
+        {
+            get => _layout;
+            set => this.RaiseAndSetIfChanged(ref _layout, value);
+        }
+
+        public string CurrentView
+        {
+            get => _currentView;
+            set => this.RaiseAndSetIfChanged(ref _currentView, value);
+        }
+    }
+}
+```
 
 ### MainViewModel.cs
 
