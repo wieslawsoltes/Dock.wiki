@@ -29,12 +29,11 @@ To use nightly builds add `https://www.myget.org/F/dock-nightly/api/v2` to your 
     <AvaloniaResource Include="Assets\*" />
   </ItemGroup>
   <ItemGroup>
-    <PackageReference Include="Avalonia" Version="0.10.7" />
-    <PackageReference Include="Avalonia.Desktop" Version="0.10.7" />
-    <PackageReference Include="Avalonia.Diagnostics" Version="0.10.7" />
-    <PackageReference Include="Avalonia.ReactiveUI" Version="0.10.7" />
-    <PackageReference Include="Dock.Avalonia" Version="0.10.7" />
-    <PackageReference Include="Dock.Model.ReactiveUI" Version="0.10.7" />
+    <PackageReference Include="Avalonia.Desktop" Version="0.10.8" />
+    <PackageReference Include="Avalonia.Diagnostics" Version="0.10.8" />
+    <PackageReference Include="Avalonia.ReactiveUI" Version="0.10.8" />
+    <PackageReference Include="Dock.Avalonia" Version="0.10.8" />
+    <PackageReference Include="Dock.Model.ReactiveUI" Version="0.10.8" />
   </ItemGroup>
 </Project>
 ```
